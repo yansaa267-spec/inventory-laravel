@@ -22,11 +22,13 @@ class CategoryService
         return Category::create($data);
     }
 
-    public function update(int $id, array $data): Category
+    public function update(int $id,array $data): Category
     {
-        $category = Category::findOrFail($id);
-        $category->update($data);
-        return $category;
+        $cat = Category::findOrFail($id);
+
+        $cat->update($data);
+
+        return $cat;
     }
 
     public function delete(int $id): void

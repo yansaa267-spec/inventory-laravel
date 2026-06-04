@@ -10,12 +10,13 @@ class UpdateCategoryRequest extends FormRequest
     {
         return true;
     }
+
     public function rules()
     {
         $id = $this->route('category');
+
         return [
-            'name' =>
-            "required|string|unique:categories,name,{$id}"
+            'name' => "required|string|unique:categories,name,{$id}"
         ];
     }
 }

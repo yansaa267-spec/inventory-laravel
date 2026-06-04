@@ -10,21 +10,23 @@ class StoreItemRequest extends FormRequest
     {
         return true;
     }
+
     public function rules()
     {
         return [
-            'name'    => 'required|string|max:255',
-            'quantity'    => 'required|integer|min:0',
-            'price'    => 'required|numeric|min:0',
+            'name' => 'required|string|max:255',
+            'quantity' => 'required|integer|min:0',
+            'price' => 'required|numeric|min:0',
             'category_id' => 'required|exists:categories,id',
         ];
     }
+
     public function messages()
     {
         return [
-            'name.required'    => 'Nama item wajib diisi.',
-            'quantity.integer'    => 'Jumlah harus angka bulat.',
-            'price.numeric'    => 'Harga harus berupa angka.',
+            'name.required' => 'Nama item wajib diisi.',
+            'quantity.integer' => 'Jumlah harus angka bulat.',
+            'price.numeric' => 'Harga harus berupa angka.',
             'category_id.exists' => 'Kategori tidak ditemukan.',
         ];
     }

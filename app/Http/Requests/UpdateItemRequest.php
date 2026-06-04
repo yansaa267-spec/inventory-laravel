@@ -10,16 +10,17 @@ class UpdateItemRequest extends FormRequest
     {
         return true;
     }
+
     public function rules()
     {
         return [
-            'name'    => 'sometimes|required|string|max:255',
+            'name' => 'sometimes|required|string|max:255',
             'quantity' => 'sometimes|required|integer|min:0',
             'price' => 'sometimes|required|numeric|min:0',
-            'category_id' =>
-            'sometimes|required|exists:categories,id',
+            'category_id' => 'sometimes|required|exists:categories,id',
         ];
     }
+
     public function messages()
     {
         return [

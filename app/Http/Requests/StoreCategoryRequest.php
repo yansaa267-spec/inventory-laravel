@@ -10,12 +10,14 @@ class StoreCategoryRequest extends FormRequest
     {
         return true;
     }
+
     public function rules()
     {
         return [
             'name' => 'required|string|unique:categories,name'
         ];
     }
+
     public function messages()
     {
         return [

@@ -11,12 +11,30 @@ class UpdateCategoryRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation()
+    {
+        $input = $this->all();
+
+        array_walk($input, function (&$val) {
+            if (is_string($val)) {
+                $val = trim(strip_tags($val));
+            }
+        });
+
+        $this->merge($input);
+    }
+
     public function rules()
     {
-        $id = $this->route('category');
-
         return [
-            'name' => "required|string|unique:categories,name,{$id}"
+            'name' => 'sometimes|required|string|max:255',
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'name.required' => 'Nama kategori wajib diisi.',
         ];
     }
 }

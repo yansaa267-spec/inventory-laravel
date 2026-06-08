@@ -11,6 +11,19 @@ class StoreItemRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation()
+    {
+        $input = $this->all();
+
+        array_walk($input, function (&$val) {
+            if (is_string($val)) {
+                $val = trim(strip_tags($val));
+            }
+        });
+
+        $this->merge($input);
+    }
+
     public function rules()
     {
         return [
@@ -25,8 +38,9 @@ class StoreItemRequest extends FormRequest
     {
         return [
             'name.required' => 'Nama item wajib diisi.',
-            'quantity.integer' => 'Jumlah harus angka bulat.',
-            'price.numeric' => 'Harga harus berupa angka.',
+            'quantity.required' => 'Quantity wajib diisi.',
+            'price.required' => 'Harga wajib diisi.',
+            'category_id.required' => 'Kategori wajib dipilih.',
             'category_id.exists' => 'Kategori tidak ditemukan.',
         ];
     }
